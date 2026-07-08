@@ -1,0 +1,30 @@
+{% extends "mytodos/base.html" %} 
+{% block title %} My Home {% endblock %}
+
+{% block content %}
+<ul>
+    {% for task in tasks %}
+        <li >
+        <h3 class="{% if task.completed %}completed{% endif %}">{{task.title}}</h3>
+        <p>{{task.description}} </p>
+        <p class= "meta"> Created on- {{task.created_at}}</p>
+        <p class="meta"> Last updated on-{{task.updated_at}}</p>
+        
+        <span>
+            {% if task.completed%}
+                ✅Done 
+            {% else %}
+                ❌ Pending..
+            {% endif %}
+        </span>
+        <div>
+            <a href="{% url 'update_task' task.pk %}">Edit</a> 
+            <a href="{% url 'delete_task' task.pk %}">Delete</a>
+        </div>
+        </li>
+
+    {% empty %}
+        <li>No tasks found. </li>
+    {% endfor %}
+</ul>
+{% endblock %}
