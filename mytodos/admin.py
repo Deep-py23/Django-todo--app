@@ -1,6 +1,7 @@
 from django.contrib import admin
+from mytodos.models import Task, Category
 
-from mytodos.models import Task
 
 
+admin.site.register(Category)
 admin.site.register(Task)
